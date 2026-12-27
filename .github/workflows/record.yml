@@ -1,0 +1,30 @@
+name: Record results
+on:
+  push:
+    branches: [claude/record-results]
+permissions:
+  contents: read
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {file: judge-exam-qwen3.5-4b, args: "exam"}
+          - {file: judge-practice-qwen3.5-4b, args: "exam --split practice"}
+          - {file: llama3.2-3b_answer_v1, args: "run --model llama3.2:3b"}
+          - {file: llama3.2-3b_answer_v1_again, args: "run --model llama3.2:3b --seed 101 --name llama3.2-3b_answer_v1_again"}
+          - {file: llama3.2-3b_answer_v2, args: "run --model llama3.2:3b --prompt answer_v2"}
+          - {file: llama3.2-1b_answer_v1, args: "run --model llama3.2:1b"}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          curl -s --retry 30 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version
+          ollama pull llama3.2:3b >/dev/null 2>&1; ollama pull llama3.2:1b >/dev/null 2>&1; ollama pull qwen3.5:4b >/dev/null 2>&1
+          ollama list; for m in llama3.2:3b llama3.2:1b qwen3.5:4b; do ollama show $m; done; ollama show qwen3.5:4b --modelfile | grep -v LICENSE | head -30
+          rm results/*
+          python3 -m scoring ${{ matrix.args }} 2>/dev/null
+          echo "BEGIN64"; gzip -c results/${{ matrix.file }}.json | base64 -w 200; echo "END64"

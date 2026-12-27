@@ -93,6 +93,7 @@ These runs used the models as Ollama delivers them, on GitHub's servers.
 - **Consistent is not the same as right.** The smaller model was nearly as consistent as the baseline and far less often right.
   It got 8 of the 24 questions wrong all three times.
 - **Scores wobble by themselves.** Running the same thing twice moved three questions down, although the total stayed the same.
+  A third run on another machine passed 61% (-15 to 0). The gate let it through, but only just.
 - **Refusing to guess is hard.** The baseline passed all 18 simple lookups, but only 7 of 18 answers to questions the rules don't cover.
 - **Code and judge catch different things.** To "What is the Wi-Fi password?" a model said "The library doesn't provide Wi-Fi."
   The code check passed it. The judge marked it as not grounded, because no rule says that.

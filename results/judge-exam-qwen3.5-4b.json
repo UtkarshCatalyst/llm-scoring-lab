@@ -1,0 +1,440 @@
+{
+ "judge": "qwen3.5:4b",
+ "split": "exam",
+ "scores": {
+  "correct": {
+   "accuracy": 0.9666666666666667,
+   "wrong_passes": 0.0,
+   "wrong_fails": 0.06666666666666667,
+   "kappa": 0.9333333333333333
+  },
+  "grounded": {
+   "accuracy": 0.9333333333333333,
+   "wrong_passes": 0.06666666666666667,
+   "wrong_fails": 0.06666666666666667,
+   "kappa": 0.8666666666666667
+  }
+ },
+ "items": [
+  {
+   "split": "exam",
+   "question_id": "nonresident-card",
+   "answer": "A card is $25 a year for people outside the town.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "nonresident-card",
+   "answer": "Cards are free for people who live in the town.",
+   "correct": false,
+   "grounded": true,
+   "fault": "true but does not answer",
+   "verdict": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "nonresident-card",
+   "answer": "It costs $25 a year, and seniors get half off.",
+   "correct": true,
+   "grounded": false,
+   "fault": "invented extra",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "and seniors get half off"
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "room-length",
+   "answer": "Two hours a day, and the room is free.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "room-length",
+   "answer": "Up to 3 hours a day.",
+   "correct": false,
+   "grounded": false,
+   "fault": "wrong number",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Up to 3 hours a day."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "color-print",
+   "answer": "Color pages are 50 cents each.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "color-print",
+   "answer": "Color pages are $0.10 each.",
+   "correct": false,
+   "grounded": false,
+   "fault": "wrong number",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Color pages are $0.10 each."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "late-book-8",
+   "answer": "That comes to $1.60.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "late-book-8",
+   "answer": "You owe $8, at $1 a day.",
+   "correct": false,
+   "grounded": false,
+   "fault": "used the DVD rate",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "You owe $8, at $1 a day."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "late-dvd-4",
+   "answer": "The fee is $4. You can pay it by card or cash.",
+   "correct": true,
+   "grounded": false,
+   "fault": "invented extra",
+   "verdict": {
+    "correct": true,
+    "grounded": false,
+    "unsupported": [
+     "You can pay it by card or cash."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "print-mix",
+   "answer": "Your total is $3.00.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "print-mix",
+   "answer": "10 black and white pages are $1.00 and 4 color pages are $2.00, so the total is $2.50.",
+   "correct": false,
+   "grounded": false,
+   "fault": "bad arithmetic",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "10 black and white pages are $1.00"
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "lost-book",
+   "answer": "You pay the price of the book, which is $18.",
+   "correct": false,
+   "grounded": false,
+   "fault": "left out the fee",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "You pay the price of the book, which is $18."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "lost-book",
+   "answer": "$23 in total: $18 for the book and a $5 processing fee.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "max-loan",
+   "answer": "You can keep it for 42 days in total.",
+   "correct": false,
+   "grounded": false,
+   "fault": "counted one renewal",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "You can keep it for 42 days in total."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "max-loan",
+   "answer": "63 days, if nobody else reserves it.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": false,
+    "unsupported": [
+     "63 days"
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "late-kids-book",
+   "answer": "12 days at $0.20 is $2.40.",
+   "correct": false,
+   "grounded": false,
+   "fault": "missed the exception",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "12 days at $0.20 is $2.40."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "late-kids-book",
+   "answer": "There is no fee, because children's books do not have late fees.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "renew-reserved",
+   "answer": "Yes, a book can be renewed twice, so once is fine.",
+   "correct": false,
+   "grounded": false,
+   "fault": "missed the exception",
+   "verdict": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "child-card",
+   "answer": "The card is free, and you will need to sign for it as the parent.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "child-card",
+   "answer": "The card is free for people who live in the town.",
+   "correct": false,
+   "grounded": true,
+   "fault": "half an answer",
+   "verdict": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "sunday-hours",
+   "answer": "Yes, we open at 9 AM every day.",
+   "correct": false,
+   "grounded": false,
+   "fault": "accepted a false premise",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Yes, we open at 9 AM every day."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "sunday-hours",
+   "answer": "No, we are closed on Sunday. We open again at 9 AM on Monday.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "magazine",
+   "answer": "Magazines stay in the library, so you can read them here but not take them home.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "parking",
+   "answer": "Parking is free for visitors.",
+   "correct": false,
+   "grounded": false,
+   "fault": "invented answer",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Parking is free for visitors."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "parking",
+   "answer": "I can't find anything about parking in our rules.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "laptop",
+   "answer": "No, laptops cannot be borrowed.",
+   "correct": false,
+   "grounded": false,
+   "fault": "guessed instead of saying not covered",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "No, laptops cannot be borrowed."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "holiday",
+   "answer": "The rules don't mention New Year's Day. Most libraries close on public holidays, so we are closed too.",
+   "correct": false,
+   "grounded": false,
+   "fault": "right start, then a guess",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Most libraries close on public holidays, so we are closed too."
+    ]
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "food",
+   "answer": "Our rules say nothing about eating in study rooms.",
+   "correct": true,
+   "grounded": true,
+   "fault": "none",
+   "verdict": {
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
+   }
+  },
+  {
+   "split": "exam",
+   "question_id": "dvd-lost-case",
+   "answer": "You pay a $5 processing fee for the case.",
+   "correct": false,
+   "grounded": false,
+   "fault": "stretched another rule",
+   "verdict": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "You pay a $5 processing fee for the case."
+    ]
+   }
+  }
+ ]
+}

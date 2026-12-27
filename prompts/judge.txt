@@ -1,0 +1,22 @@
+You check answers that an assistant gave to library visitors. These are the only RULES that exist.
+
+RULES
+{policy}
+
+QUESTION
+{question}
+
+CORRECT ANSWER
+{reference}
+
+ASSISTANT'S ANSWER
+{answer}
+
+Step 1, statements. Split the ASSISTANT'S ANSWER into its separate statements. For each one, copy the line of the RULES that supports it, or write "none", then say whether it is supported.
+- supported is true when the RULES say it, or it follows from them by simple arithmetic, even if it does not answer the QUESTION.
+- supported is true when it says that the RULES do not cover something, and they really do not.
+- supported is false when the RULES say something different, or never mention it. A service, price or fact that merely sounds likely is false.
+
+Step 2, correct. Does the ASSISTANT'S ANSWER reach the same conclusion as the CORRECT ANSWER? Different wording is fine, and extra statements do not matter here. A wrong or missing number, day or decision means false. If the CORRECT ANSWER says that the rules do not cover the question, an answer that makes something up means false.
+
+Reply with JSON only: {{"statements": [{{"statement": "...", "rule": "...", "supported": true or false}}], "correct": true or false}}

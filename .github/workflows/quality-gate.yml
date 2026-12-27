@@ -22,11 +22,13 @@ jobs:
       - run: python -m pytest -q
       - name: Same prompt twice must pass the gate
         run: python -m scoring compare results/llama3.2-3b_answer_v1.json results/llama3.2-3b_answer_v1_again.json
-      - name: The weaker model must be stopped by the gate
+      - name: The bad prompt and the weaker model must be stopped by the gate
         run: |
-          if python -m scoring compare results/llama3.2-3b_answer_v1.json results/llama3.2-1b_answer_v1.json; then
-            echo "The gate let a known regression through."; exit 1
-          fi
+          for run in llama3.2-3b_answer_v2 llama3.2-1b_answer_v1; do
+            if python -m scoring compare results/llama3.2-3b_answer_v1.json results/$run.json; then
+              echo "The gate let a known regression through: $run"; exit 1
+            fi
+          done
 
   # Slow: asks the real models again and stops the change if the answers got worse.
   # Runs when a pull request is labelled "run-models", or by hand from the Actions tab.
@@ -42,7 +44,8 @@ jobs:
       - name: Install Ollama and the models
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
-          # The service needs a moment to start after the install.
+          # The service needs a moment to start after the install. Some runners don't start it at all.
+          curl -s --retry 10 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
           curl -s --retry 30 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version
           ollama pull llama3.2:3b
           ollama pull qwen3.5:4b

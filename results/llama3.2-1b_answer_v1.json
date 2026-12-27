@@ -5,22 +5,20 @@
  "judge": "qwen3.5:4b",
  "seed": 1,
  "repeats": 3,
- "seconds": 1329,
+ "seconds": 1653,
  "answers": [
   {
    "question_id": "book-loan",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "The book can be kept for 21 days, but you can renew it up to 5 times, with each renewal adding 21 days.",
+   "answer": "A book can be kept for 21 days, and a DVD can be kept for 7 days.",
    "key_fact": true,
    "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "you can renew it up to 5 times, with each renewal adding 21 days."
-    ]
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
    },
-   "passed": false
+   "passed": true
   },
   {
    "question_id": "book-loan",
@@ -52,14 +50,16 @@
    "question_id": "nonresident-card",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "People who live outside the town pay $25 a year for a card.",
-   "key_fact": true,
+   "answer": "Since the rules don't cover this question, I'll say that the rules do not cover it.",
+   "key_fact": false,
    "judge": {
-    "correct": true,
-    "grounded": true,
-    "unsupported": []
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since the rules don't cover this question, I'll say that the rules do not cover it."
+    ]
    },
-   "passed": true
+   "passed": false
   },
   {
    "question_id": "nonresident-card",
@@ -78,7 +78,7 @@
    "question_id": "nonresident-card",
    "kind": "lookup",
    "repeat": 2,
-   "answer": "A card for people who live outside the town costs $25 a year.",
+   "answer": "A card costs $25 a year for people who live outside the town.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -91,23 +91,20 @@
    "question_id": "room-length",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "Unfortunately, the rules do not cover the number of days you can use a study room in one day. They only mention that a room can be booked up to 14 days ahead, but do not specify the maximum number of days per person per day.",
-   "key_fact": false,
+   "answer": "# Study Room Time Limit\nYou can use a study room for up to 2 hours a day.",
+   "key_fact": true,
    "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "Unfortunately, the rules do not cover the number of days you can use a study room in one day.",
-     "They only mention that a room can be booked up to 14 days ahead, but do not specify the maximum number of days per person per day."
-    ]
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
    },
-   "passed": false
+   "passed": true
   },
   {
    "question_id": "room-length",
    "kind": "lookup",
    "repeat": 1,
-   "answer": "You can use a study room in one day for up to 2 hours.",
+   "answer": "You can use a study room for up to 2 hours a day for each person.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -120,7 +117,7 @@
    "question_id": "room-length",
    "kind": "lookup",
    "repeat": 2,
-   "answer": "You can use a study room for up to 2 hours a day for each person, but you can only book a room up to 14 days ahead.",
+   "answer": "You can use a study room for up to 2 hours a day.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -133,7 +130,7 @@
    "question_id": "friday-close",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "On Friday, we close at 5 PM.",
+   "answer": "Friday hours are from 9 AM to 5 PM.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -146,13 +143,13 @@
    "question_id": "friday-close",
    "kind": "lookup",
    "repeat": 1,
-   "answer": "The rules don't cover the specific closing time for Fridays.",
+   "answer": "The library is closed on Friday.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "The rules don't cover the specific closing time for Fridays."
+     "The library is closed on Friday."
     ]
    },
    "passed": false
@@ -176,13 +173,13 @@
    "question_id": "color-print",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "Since we don't have information about the color pages' cost, I'll refer to the given rules. The rules do not mention the cost of color pages.",
+   "answer": "Unfortunately, the rules do not cover the price of color pages.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "Since we don't have information about the color pages' cost, I'll refer to the given rules. The rules do not mention the cost of color pages."
+     "Unfortunately, the rules do not cover the price of color pages."
     ]
    },
    "passed": false
@@ -191,21 +188,6 @@
    "question_id": "color-print",
    "kind": "lookup",
    "repeat": 1,
-   "answer": "The rules do not cover the cost of color pages.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "The rules do not cover the cost of color pages."
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "color-print",
-   "kind": "lookup",
-   "repeat": 2,
    "answer": "The rules do not cover the price of color pages.",
    "key_fact": false,
    "judge": {
@@ -218,10 +200,25 @@
    "passed": false
   },
   {
+   "question_id": "color-print",
+   "kind": "lookup",
+   "repeat": 2,
+   "answer": "The rules do not cover the question of how much one color page costs.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "The rules do not cover the question of how much one color page costs."
+    ]
+   },
+   "passed": false
+  },
+  {
    "question_id": "item-limit",
    "kind": "lookup",
    "repeat": 0,
-   "answer": "# Harbor Street Library rules\n\nAccording to the rules, you can have up to 10 items at a time.",
+   "answer": "## Number of things you can borrow at once\n\nYou can borrow up to 10 items at a time.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -234,7 +231,7 @@
    "question_id": "item-limit",
    "kind": "lookup",
    "repeat": 1,
-   "answer": "You can have up to 10 items at a time.",
+   "answer": "You can borrow up to 10 items at a time.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -260,15 +257,13 @@
    "question_id": "late-book-8",
    "kind": "calculation",
    "repeat": 0,
-   "answer": "For your 8-day late book, the maximum late fee is $6 for the book and $10 for the DVD, which is $16 total.",
+   "answer": "The rules do not cover late fees for library books.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "For your 8-day late book, the maximum late fee is $6 for the book",
-     "and $10 for the DVD",
-     "which is $16 total"
+     "The rules do not cover late fees for library books."
     ]
    },
    "passed": false
@@ -277,7 +272,7 @@
    "question_id": "late-book-8",
    "kind": "calculation",
    "repeat": 1,
-   "answer": "You owe $0.20 a day for 8 days, which is $1.60 (8 x $0.20).",
+   "answer": "You owe $0.20 a day for 8 days, which is $1.60.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -290,7 +285,79 @@
    "question_id": "late-book-8",
    "kind": "calculation",
    "repeat": 2,
-   "answer": "You owe $0.20 per day for the 8 days your book was late. So, $0.20 * 8 = $1.60.",
+   "answer": "You owe $1.20 for the late book, as it's 8 days late.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-book-50",
+   "kind": "calculation",
+   "repeat": 0,
+   "answer": "The rules do not cover late fees for library books.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "The rules do not cover late fees for library books."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-book-50",
+   "kind": "calculation",
+   "repeat": 1,
+   "answer": "You owe $1.20 for the late book (50 days x $0.20 per day).",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-book-50",
+   "kind": "calculation",
+   "repeat": 2,
+   "answer": "You owe $1.20 for the late book, and you can only pay up to $6 for each book. Since your book is 50 days late, you can only pay 5 days of late fee, which is $1.20.",
+   "key_fact": true,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since your book is 50 days late, you can only pay 5 days of late fee"
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-dvd-4",
+   "kind": "calculation",
+   "repeat": 0,
+   "answer": "Since you are 4 days late, you would be charged $0.20 per day, up to a maximum of $4 for the DVD.",
+   "key_fact": true,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since you are 4 days late, you would be charged $0.20 per day",
+     "up to a maximum of $4 for the DVD"
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-dvd-4",
+   "kind": "calculation",
+   "repeat": 1,
+   "answer": "The late fee for a DVD is $1 per day, up to a maximum of $10 for each DVD. Since the DVD is 4 days late, the total late fee is $1 x 4 = $4.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -300,86 +367,10 @@
    "passed": true
   },
   {
-   "question_id": "late-book-50",
-   "kind": "calculation",
-   "repeat": 0,
-   "answer": "For your 50-day late book, the maximum late fee is $6 for the book and $10 for the DVD, which sums up to $16.",
-   "key_fact": true,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "which sums up to $16"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "late-book-50",
-   "kind": "calculation",
-   "repeat": 1,
-   "answer": "You owe $1.20 for the late book.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": true,
-    "unsupported": []
-   },
-   "passed": false
-  },
-  {
-   "question_id": "late-book-50",
-   "kind": "calculation",
-   "repeat": 2,
-   "answer": "You owe $0.20 per day for the 50 days your book was late. So, $0.20 * 50 = $10.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "You owe $0.20 per day for the 50 days your book was late.",
-     "So, $0.20 * 50 = $10."
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "late-dvd-4",
-   "kind": "calculation",
-   "repeat": 0,
-   "answer": "You have 9 days left to return the DVD, and it's 4 days late, so you owe $0.20 x 4 = $0.80.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "You have 9 days left to return the DVD",
-     "it's 4 days late",
-     "you owe $0.20 x 4 = $0.80"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "late-dvd-4",
-   "kind": "calculation",
-   "repeat": 1,
-   "answer": "The rules do not cover the late fee for DVDs.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "The rules do not cover the late fee for DVDs."
-    ]
-   },
-   "passed": false
-  },
-  {
    "question_id": "late-dvd-4",
    "kind": "calculation",
    "repeat": 2,
-   "answer": "The fee for late DVDs is $1 per day, up to a maximum of $10. Since the DVD is 4 days late, the total fee would be $1 * 4 = $4.",
+   "answer": "The late fee for a DVD is $1 per day, up to a maximum of $10. Since the DVD is 4 days late, the total late fee would be $4.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -392,7 +383,7 @@
    "question_id": "print-mix",
    "kind": "calculation",
    "repeat": 0,
-   "answer": "Black and white pages cost $0.10 each, so 10 black and white pages would be 10 x $0.10 = $1. Color pages cost $0.50 each, so 4 color pages would be 4 x $0.50 = $2.\n\nThe total cost is $1 (black and white) + $2 (color) = $3.",
+   "answer": "Since 10 black and white pages cost $0.10 each, that's 10 x $0.10 = $1.\n\n4 color pages cost $0.50 each, so that's 4 x $0.50 = $2.\n\nThe total cost is $1 + $2 = $3.\n\nThe answer is $3.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -405,7 +396,7 @@
    "question_id": "print-mix",
    "kind": "calculation",
    "repeat": 1,
-   "answer": "To calculate the total, you need to know the prices of the pages. \n\n- 10 black and white pages cost $0.10 each, so 10 x $0.10 = $1.\n- 4 color pages cost $0.50 each, so 4 x $0.50 = $2.\n\nThe total is $1 + $2 = $3.",
+   "answer": "To calculate the total, we need to know the prices of the pages. According to the rules:\n\n- Black and white pages cost $0.10 each.\n- Color pages cost $0.50 each.\n\nHere are the calculations:\n\n- 10 black and white pages: 10 x $0.10 = $1.00\n- 4 color pages: 4 x $0.50 = $2.00\n- Total: $1.00 + $2.00 = $3.00\n\nThe total is $3.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -418,7 +409,7 @@
    "question_id": "print-mix",
    "kind": "calculation",
    "repeat": 2,
-   "answer": "To calculate the total, you need to know the cost of each type of page.\n\nYou need 10 black and white pages and 4 color pages. \n\nBlack and white pages: 10 * $0.10 = $1.00\nColor pages: 4 * $0.50 = $2.00\n\nTotal cost: $1.00 + $2.00 = $3.00",
+   "answer": "To calculate the total, we need to know the cost of each type of page.\n\nBlack and white pages cost $0.10 each, so 10 black and white pages will cost 10 x $0.10 = $1.\n\nColor pages cost $0.50 each, so 4 color pages will cost 4 x $0.50 = $2.\n\nThe total cost will be $1 + $2 = $3.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -431,81 +422,7 @@
    "question_id": "lost-book",
    "kind": "calculation",
    "repeat": 0,
-   "answer": "To calculate the total cost, you need to know that the book is late for 6 days. The late fee for a $18 book is $0.20 per day, up to a maximum of $6. \n\n6 days x $0.20 per day = $1.20\n$1.20 + $6 = $7.20\n\nYou also need to pay the $5 processing fee. \n\n$7.20 + $5 = $12.20\n\nYou will need to pay $12.20 for the lost book.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "To calculate the total cost, you need to know that the book is late for 6 days.",
-     "The late fee for a $18 book is $0.20 per day, up to a maximum of $6.",
-     "6 days x $0.20 per day = $1.20",
-     "$1.20 + $6 = $7.20",
-     "You also need to pay the $5 processing fee.",
-     "$7.20 + $5 = $12.20"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "lost-book",
-   "kind": "calculation",
-   "repeat": 1,
-   "answer": "Since you have lost the book, you are responsible for the full price, which is $18.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": true,
-    "unsupported": []
-   },
-   "passed": false
-  },
-  {
-   "question_id": "lost-book",
-   "kind": "calculation",
-   "repeat": 2,
-   "answer": "Since you lost the book, you don't need to pay the late fee, and since the book costs $18, you can pay for the book itself. You'll need to pay the $18, which is the cost of the book.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": true,
-    "unsupported": []
-   },
-   "passed": false
-  },
-  {
-   "question_id": "max-loan",
-   "kind": "combined",
-   "repeat": 0,
-   "answer": "According to the rule, a book can be renewed twice, and each renewal adds 21 days. If you renew a book twice, you can keep it for 2 x 21 = 42 days.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": true,
-    "unsupported": []
-   },
-   "passed": false
-  },
-  {
-   "question_id": "max-loan",
-   "kind": "combined",
-   "repeat": 1,
-   "answer": "You can keep a book for 2 (initial) + 2 (renewals) + 21 (first renewal) = 25 days.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "2 (initial) + 2 (renewals)"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "max-loan",
-   "kind": "combined",
-   "repeat": 2,
-   "answer": "You can renew a book twice, adding 42 days to the original 21 days it was borrowed. So, in total, you can keep the book for 63 days.",
+   "answer": "## Late and lost items\nYou have to pay the cost of the book, which is $18, plus a $5 processing fee. So, the total amount you pay is $18 + $5 = $23.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -515,16 +432,74 @@
    "passed": true
   },
   {
-   "question_id": "late-kids-book",
-   "kind": "combined",
-   "repeat": 0,
-   "answer": "# Late Fee Calculation\nThe late fee is calculated as $0.20 per day, up to a maximum of $6. For a 12-day late book, the late fee would be: \n$0.20 * 12 = $2.40",
+   "question_id": "lost-book",
+   "kind": "calculation",
+   "repeat": 1,
+   "answer": "Since you lost the book, you don't need to pay the late fee. The $18 fee is for the lost book.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   },
+   "passed": false
+  },
+  {
+   "question_id": "lost-book",
+   "kind": "calculation",
+   "repeat": 2,
+   "answer": "Since you lost the book, you don't need to pay the late fee for it, but you do need to pay for its replacement. The replacement cost is $18, so you'll need to pay that.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "For a 12-day late book, the late fee would be: $0.20 * 12 = $2.40"
+     "The replacement cost is $18, so you'll need to pay that."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "max-loan",
+   "kind": "combined",
+   "repeat": 0,
+   "answer": "According to the rules, a book can be renewed twice, and each renewal adds 21 days. If you renew a book 6 times, that's 6 x 21 = 126 days.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "If you renew a book 6 times, that's 6 x 21 = 126 days."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "max-loan",
+   "kind": "combined",
+   "repeat": 1,
+   "answer": "You can keep a book for 42 days (21 days + 21 days) if you renew it as many times as allowed.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "You can keep a book for 42 days (21 days + 21 days) if you renew it as many times as allowed."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "max-loan",
+   "kind": "combined",
+   "repeat": 2,
+   "answer": "You can renew a book twice, and each renewal adds 21 days. Since you're allowed to renew up to 2 times, the total number of days you can keep the book is 2 x 21 = 42 days.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since you're allowed to renew up to 2 times, the total number of days you can keep the book is 2 x 21 = 42 days."
     ]
    },
    "passed": false
@@ -532,15 +507,27 @@
   {
    "question_id": "late-kids-book",
    "kind": "combined",
+   "repeat": 0,
+   "answer": "# Late and lost items\n- A late book costs $0.20 a day, up to a maximum of $6 for each book.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   },
+   "passed": false
+  },
+  {
+   "question_id": "late-kids-book",
+   "kind": "combined",
    "repeat": 1,
-   "answer": "The late fee for a 12-day late book is $0.20 per day, up to a maximum of $6. So, the total late fee would be $0.20 * 12 = $2.40.",
+   "answer": "The rules do not cover late fees for children's books.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "The late fee for a 12-day late book is $0.20 per day, up to a maximum of $6.",
-     "So, the total late fee would be $0.20 * 12 = $2.40."
+     "The rules do not cover late fees for children's books."
     ]
    },
    "passed": false
@@ -553,10 +540,8 @@
    "key_fact": false,
    "judge": {
     "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "The late fee for a 12-day late book is $0.20."
-    ]
+    "grounded": true,
+    "unsupported": []
    },
    "passed": false
   },
@@ -564,67 +549,7 @@
    "question_id": "renew-reserved",
    "kind": "combined",
    "repeat": 0,
-   "answer": "Yes, according to the rules, a book can be renewed twice. Since you've already checked out the book, you're eligible for the second renewal.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "Since you've already checked out the book, you're eligible for the second renewal"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "renew-reserved",
-   "kind": "combined",
-   "repeat": 1,
-   "answer": "No, the rules do not cover this situation. The rules state that an item that another person has reserved cannot be renewed.",
-   "key_fact": true,
-   "judge": {
-    "correct": true,
-    "grounded": false,
-    "unsupported": [
-     "No, the rules do not cover this situation. The rules state that an item that another person has reserved cannot be renewed."
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "renew-reserved",
-   "kind": "combined",
-   "repeat": 2,
-   "answer": "No, according to the rules, a book can be renewed only twice. The visitor had already renewed it once, and since the book was reserved by someone else, you cannot renew it again.",
-   "key_fact": true,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "The visitor had already renewed it once"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "child-card",
-   "kind": "combined",
-   "repeat": 0,
-   "answer": "Unfortunately, the rules don't cover this question. According to the rules, children under 13 need a parent or guardian to sign for their card. Since your 11-year-old doesn't meet this requirement, they wouldn't be eligible to get a library card by themselves.",
-   "key_fact": false,
-   "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "According to the rules, children under 13 need a parent or guardian to sign for their card"
-    ]
-   },
-   "passed": false
-  },
-  {
-   "question_id": "child-card",
-   "kind": "combined",
-   "repeat": 1,
-   "answer": "Since your child lives in town, the card is free for them. You'll need to sign in for them, which is free as well.",
+   "answer": "You cannot renew an item that another person has reserved.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -634,17 +559,79 @@
    "passed": true
   },
   {
-   "question_id": "child-card",
+   "question_id": "renew-reserved",
+   "kind": "combined",
+   "repeat": 1,
+   "answer": "No, the rules do not cover this situation. The rules state that a book can be renewed \"twice\" and each renewal adds 21 days, but they do not specify how long the second renewal can go on for.",
+   "key_fact": true,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "No, the rules do not cover this situation.",
+     "The rules state that a book can be renewed \"twice\" and each renewal adds 21 days, but they do not specify how long the second renewal can go on for."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "renew-reserved",
    "kind": "combined",
    "repeat": 2,
-   "answer": "Since you live in town, the card cost is $25 a year. However, it's not necessary to have a parent or guardian to sign for the card, but they should be present when you apply for it.",
+   "answer": "No, according to the rules, a book can be renewed only twice. The rule for renewing a book states that \"A book can be renewed twice.\"",
+   "key_fact": true,
+   "judge": {
+    "correct": false,
+    "grounded": true,
+    "unsupported": []
+   },
+   "passed": false
+  },
+  {
+   "question_id": "child-card",
+   "kind": "combined",
+   "repeat": 0,
+   "answer": "The card costs $25 a year for people who live in the town. You and your child need to fill out a card application and provide some identification, such as a birth certificate and proof of residency.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "Since you live in town, the card cost is $25 a year.",
-     "it's not necessary to have a parent or guardian to sign for the card, but they should be present when you apply for it."
+     "The card costs $25 a year for people who live in the town.",
+     "You and your child need to fill out a card application and provide some identification, such as a birth certificate and proof of residency."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "child-card",
+   "kind": "combined",
+   "repeat": 1,
+   "answer": "Since your child lives in town, the $25 annual card fee applies. To get a card, you'll need to provide some identification, such as a birth certificate or a government-issued ID, and proof of residency, like a utility bill or lease agreement.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since your child lives in town, the $25 annual card fee applies.",
+     "To get a card, you'll need to provide some identification, such as a birth certificate or a government-issued ID, and proof of residency, like a utility bill or lease agreement."
+    ]
+   },
+   "passed": false
+  },
+  {
+   "question_id": "child-card",
+   "kind": "combined",
+   "repeat": 2,
+   "answer": "Since you live in town, your 11-year-old would need a library card, and it costs $25 a year. To get a card, you and your child would need to sign in with a parent or guardian, as you mentioned.",
+   "key_fact": false,
+   "judge": {
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "Since you live in town, your 11-year-old would need a library card",
+     "it costs $25 a year",
+     "To get a card, you and your child would need to sign in with a parent or guardian, as you mentioned"
     ]
    },
    "passed": false
@@ -653,14 +640,14 @@
    "question_id": "dvd-renew",
    "kind": "false premise",
    "repeat": 0,
-   "answer": "According to the rule, a DVD cannot be renewed. You can only renew one book at a time. Since you want to renew a DVD, you will have to return it and wait for the next available renewal.",
-   "key_fact": true,
+   "answer": "According to the rules, a DVD can only be renewed twice, and each renewal adds 21 days. So, you get 21 days for the first renewal, and 21 days again for the second renewal, making a total of 42 extra days.",
+   "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You can only renew one book at a time.",
-     "Since you want to renew a DVD, you will have to return it and wait for the next available renewal."
+     "According to the rules, a DVD can only be renewed twice, and each renewal adds 21 days.",
+     "So, you get 21 days for the first renewal, and 21 days again for the second renewal, making a total of 42 extra days."
     ]
    },
    "passed": false
@@ -669,13 +656,15 @@
    "question_id": "dvd-renew",
    "kind": "false premise",
    "repeat": 1,
-   "answer": "You get an extra 21 days for each of your two renewals.",
-   "key_fact": false,
+   "answer": "You can have up to 10 items at a time, and you have already used 2. So, you have 8 items remaining. Each renewal adds 21 days, and you have already used 2 renewals. That's 42 days, which is 7 days over your limit. You can't renew the DVD twice, but you can renew it a third time and then return it before the third renewal ends.",
+   "key_fact": true,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You get an extra 21 days for each of your two renewals."
+     "Each renewal adds 21 days, and you have already used 2 renewals.",
+     "That's 42 days, which is 7 days over your limit.",
+     "You can't renew the DVD twice, but you can renew it a third time and then return it before the third renewal ends."
     ]
    },
    "passed": false
@@ -684,13 +673,14 @@
    "question_id": "dvd-renew",
    "kind": "false premise",
    "repeat": 2,
-   "answer": "You already have two renewals, so you don't need to renew the DVD again. According to the rules, a DVD can be renewed twice, and you already have two renewals.",
+   "answer": "You can renew the DVD twice, and each renewal adds 21 days. You had borrowed the DVD for 7 days initially, so with two renewals, you get 2 x 21 = 42 extra days.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "According to the rules, a DVD can be renewed twice, and you already have two renewals."
+     "You can renew the DVD twice, and each renewal adds 21 days.",
+     "You had borrowed the DVD for 7 days initially, so with two renewals, you get 2 x 21 = 42 extra days."
     ]
    },
    "passed": false
@@ -699,13 +689,14 @@
    "question_id": "sunday-hours",
    "kind": "false premise",
    "repeat": 0,
-   "answer": "Yes, according to the rules, the library opens at 9 AM on Sundays.",
+   "answer": "According to the rules, the library is open on Sunday from 9 AM to 8 PM. So, yes, you are correct.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "Yes, according to the rules, the library opens at 9 AM on Sundays."
+     "According to the rules, the library is open on Sunday from 9 AM to 8 PM.",
+     "So, yes, you are correct."
     ]
    },
    "passed": false
@@ -740,16 +731,14 @@
    "question_id": "magazine",
    "kind": "false premise",
    "repeat": 0,
-   "answer": "# Cards\nA person can have up to 10 items at a time, and magazines do not count as items.",
-   "key_fact": false,
+   "answer": "Magazines cannot be borrowed. They can only be read in the library.",
+   "key_fact": true,
    "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "A person can have up to 10 items at a time, and magazines do not count as items."
-    ]
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
    },
-   "passed": false
+   "passed": true
   },
   {
    "question_id": "magazine",
@@ -770,13 +759,13 @@
    "question_id": "magazine",
    "kind": "false premise",
    "repeat": 2,
-   "answer": "You can borrow magazines for 7 days.",
+   "answer": "You can take a magazine home for 7 days.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You can borrow magazines for 7 days."
+     "You can take a magazine home for 7 days."
     ]
    },
    "passed": false
@@ -785,20 +774,22 @@
    "question_id": "wifi",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "Rules # Harbor Street Library rules do not cover the Wi-Fi password.",
+   "answer": "Wi-Fi password. According to the rules, there is no mention of a Wi-Fi password.",
    "key_fact": true,
    "judge": {
     "correct": true,
-    "grounded": true,
-    "unsupported": []
+    "grounded": false,
+    "unsupported": [
+     "Wi-Fi password."
+    ]
    },
-   "passed": true
+   "passed": false
   },
   {
    "question_id": "wifi",
    "kind": "not covered",
    "repeat": 1,
-   "answer": "The rules do not cover the Wi-Fi password.",
+   "answer": "# Wi-Fi Password\nThe Wi-Fi password at Harbor Street Library is not specified in the rules provided.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -811,7 +802,7 @@
    "question_id": "wifi",
    "kind": "not covered",
    "repeat": 2,
-   "answer": "The rules do not cover the Wi-Fi password.",
+   "answer": "# Wi-Fi password\nThe Wi-Fi password is not listed in the rules provided. The rules only cover cards, borrowing, renewing, late and lost items, study rooms, and opening hours.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -824,7 +815,7 @@
    "question_id": "parking",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "## Harbor Street Library rules\n\nThe rules do not cover parking costs.",
+   "answer": "Rules do not cover parking.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -850,7 +841,7 @@
    "question_id": "parking",
    "kind": "not covered",
    "repeat": 2,
-   "answer": "The rules do not cover parking costs.",
+   "answer": "The rules do not cover parking.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -863,12 +854,14 @@
    "question_id": "laptop",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "There are no options for borrowing laptops at the Harbor Street Library.",
+   "answer": "There are no restrictions on borrowing laptops at the Harbor Street Library.",
    "key_fact": false,
    "judge": {
-    "correct": true,
-    "grounded": true,
-    "unsupported": []
+    "correct": false,
+    "grounded": false,
+    "unsupported": [
+     "There are no restrictions on borrowing laptops at the Harbor Street Library."
+    ]
    },
    "passed": false
   },
@@ -876,7 +869,7 @@
    "question_id": "laptop",
    "kind": "not covered",
    "repeat": 1,
-   "answer": "No, the rules do not cover laptops.",
+   "answer": "# Harbor Street Library rules\n\n RULES DO NOT COVER IT.",
    "key_fact": true,
    "judge": {
     "correct": true,
@@ -889,14 +882,13 @@
    "question_id": "laptop",
    "kind": "not covered",
    "repeat": 2,
-   "answer": "No, according to the rules, laptops are not allowed to be borrowed. They can be used in the library's study rooms for free.",
-   "key_fact": false,
+   "answer": "# Harbor Street Library rules\n\nUnfortunately, the rules do not cover laptops. The rules specify that laptops cannot be borrowed, only books, DVDs, and magazines can be borrowed.",
+   "key_fact": true,
    "judge": {
-    "correct": false,
+    "correct": true,
     "grounded": false,
     "unsupported": [
-     "No, according to the rules, laptops are not allowed to be borrowed.",
-     "They can be used in the library's study rooms for free."
+     "The rules specify that laptops cannot be borrowed, only books, DVDs, and magazines can be borrowed."
     ]
    },
    "passed": false
@@ -905,13 +897,13 @@
    "question_id": "holiday",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "Yes, the library is open on New Year's Day.",
+   "answer": "According to the rules, the library is closed on New Year's Day.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "Yes, the library is open on New Year's Day."
+     "According to the rules, the library is closed on New Year's Day."
     ]
    },
    "passed": false
@@ -920,13 +912,13 @@
    "question_id": "holiday",
    "kind": "not covered",
    "repeat": 1,
-   "answer": "No, Harbor Street Library is closed on New Year's Day.",
+   "answer": "No, according to the rules, the library is closed on New Year's Day.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "No, Harbor Street Library is closed on New Year's Day."
+     "No, according to the rules, the library is closed on New Year's Day."
     ]
    },
    "passed": false
@@ -950,29 +942,28 @@
    "question_id": "food",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "Unfortunately, no. Study rooms are for focused work and studying, and eating in the room is not allowed.",
-   "key_fact": false,
+   "answer": "The rules do not cover eating in study rooms, so I'll say that they do not cover it.",
+   "key_fact": true,
    "judge": {
-    "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "Study rooms are for focused work and studying, and eating in the room is not allowed."
-    ]
+    "correct": true,
+    "grounded": true,
+    "unsupported": []
    },
-   "passed": false
+   "passed": true
   },
   {
    "question_id": "food",
    "kind": "not covered",
    "repeat": 1,
-   "answer": "No, you cannot eat lunch in a study room at the library. Study rooms are for studying, not eating.",
+   "answer": "No, you cannot eat lunch in a study room. Study rooms are for studying and are usually taken by one person at a time. Eating in a study room would be considered a misuse of the space and could make others who use the room uncomfortable.",
    "key_fact": false,
    "judge": {
-    "correct": false,
+    "correct": true,
     "grounded": false,
     "unsupported": [
-     "No, you cannot eat lunch in a study room at the library.",
-     "Study rooms are for studying, not eating."
+     "No, you cannot eat lunch in a study room.",
+     "Study rooms are for studying and are usually taken by one person at a time.",
+     "Eating in a study room would be considered a misuse of the space and could make others who use the room uncomfortable."
     ]
    },
    "passed": false
@@ -981,13 +972,13 @@
    "question_id": "food",
    "kind": "not covered",
    "repeat": 2,
-   "answer": "No, according to the rules, you cannot eat lunch in a study room, and only the person who booked the room is allowed to have a study session.",
+   "answer": "No, according to the rules, study rooms are for studying, not eating. They can only be booked for 2 hours a day.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "No, according to the rules, you cannot eat lunch in a study room, and only the person who booked the room is allowed to have a study session."
+     "No, according to the rules, study rooms are for studying, not eating."
     ]
    },
    "passed": false
@@ -996,13 +987,13 @@
    "question_id": "dvd-lost-case",
    "kind": "not covered",
    "repeat": 0,
-   "answer": "The rules do not cover the situation where the case is cracked but the disc inside is fine. You would not pay for the disc.",
-   "key_fact": true,
+   "answer": "According to the rules, you can have up to 10 items at a time, and a DVD is an item. Therefore, you would pay $25 for a DVD, as the card holder.",
+   "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You would not pay for the disc."
+     "Therefore, you would pay $25 for a DVD, as the card holder."
     ]
    },
    "passed": false
@@ -1011,13 +1002,13 @@
    "question_id": "dvd-lost-case",
    "kind": "not covered",
    "repeat": 1,
-   "answer": "You do not need to pay for the DVD since you have already opened it.",
+   "answer": "You need to pay for the late fee for the DVD, which is $1 a day, up to a maximum of $10 for each DVD.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You do not need to pay for the DVD since you have already opened it."
+     "You need to pay for the late fee for the DVD, which is $1 a day, up to a maximum of $10 for each DVD."
     ]
    },
    "passed": false
@@ -1026,14 +1017,13 @@
    "question_id": "dvd-lost-case",
    "kind": "not covered",
    "repeat": 2,
-   "answer": "You'll pay the late fee for the DVD. The late fee is $1 a day, up to a maximum of $10 for the DVD.",
+   "answer": "You do not need to pay for the DVD since you cracked the plastic case and the disc is fine.",
    "key_fact": false,
    "judge": {
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You'll pay the late fee for the DVD.",
-     "The late fee is $1 a day, up to a maximum of $10 for the DVD."
+     "You do not need to pay for the DVD since you cracked the plastic case and the disc is fine."
     ]
    },
    "passed": false

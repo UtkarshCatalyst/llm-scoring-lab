@@ -58,7 +58,7 @@ You need macOS 14 or newer, Python 3.9 or newer, and about 7 GB of free disk spa
    python3 -m scoring run --model llama3.2:1b --name my-first-run
    ```
 
-A full run is 72 answers plus the marking. It took about 22 minutes on 4 processor cores with no graphics chip,
+A full run is 72 answers plus the marking. It took about 27 minutes on 4 processor cores with no graphics chip,
 so expect something similar on an Intel Mac and much less on an Apple silicon Mac.
 Add `--repeats 1` for a quicker first look.
 
@@ -72,29 +72,34 @@ Add `--repeats 1` for a quicker first look.
 
 ## What the runs showed
 
+These runs used the models as Ollama delivers them, on GitHub's servers.
+
 **Can the judge be trusted?** `qwen3.5:4b` marked 30 answers whose right mark was already known:
 
 | | Agrees | Kappa (0 is luck, 1 is perfect) | Bad answers it passed | Good answers it failed |
 | --- | --- | --- | --- | --- |
-| Correct | 97% | 0.93 | 0% | 7% |
-| Grounded | 93% | 0.87 | 7% | 7% |
+| Correct | 93% | 0.87 | 7% | 7% |
+| Grounded | 90% | 0.80 | 7% | 13% |
 
 **Then the scores.** Each run is compared with the first row:
 
 | Run | Passed | Consistent | Change (95% range) | Gate |
 | --- | --- | --- | --- | --- |
-| `llama3.2:3b` | 67% | 58% | baseline | |
-| Same model and prompt again | 67% | 62% | 0 points (-10 to +10) | Noise, let through |
-| Prompt that says "never say you are unsure" | 62% | 75% | -4 points (-17 to +7) | Noise, let through |
-| Swap to the smaller `llama3.2:1b` | 39% | 62% | -28 points (-43 to -12) | **Regression, stopped** |
+| `llama3.2:3b` | 68% | 58% | baseline | |
+| Same model and prompt again | 68% | 67% | 0 points (-7 to +7) | Noise, let through |
+| Prompt that says "never say you are unsure" | 51% | 58% | -17 points (-31 to -4) | **Regression, stopped** |
+| Swap to the smaller `llama3.2:1b` | 42% | 54% | -26 points (-43 to -11) | **Regression, stopped** |
 
-- **Consistent is not the same as right.** The smaller model was slightly more consistent than the baseline and far less often right.
-- **Scores wobble by themselves.** Running the same thing twice moved four questions down, although the total stayed the same.
-- **The bad prompt surprised me.** I expected the gate to stop it. The drop was too small for 24 questions to prove, so
-  the honest answer is "can't tell", and the fix is more questions of the kind it hurts.
-- **Refusing to guess is the hardest skill.** The baseline passed all 18 simple lookups, but only 5 of 18 answers to questions the rules don't cover.
+- **Consistent is not the same as right.** The smaller model was nearly as consistent as the baseline and far less often right.
+  It got 8 of the 24 questions wrong all three times.
+- **Scores wobble by themselves.** Running the same thing twice moved three questions down, although the total stayed the same.
+- **Refusing to guess is hard.** The baseline passed all 18 simple lookups, but only 7 of 18 answers to questions the rules don't cover.
 - **Code and judge catch different things.** To "What is the Wi-Fi password?" a model said "The library doesn't provide Wi-Fi."
-  The code check passed it. The judge failed it, because no rule says that.
+  The code check passed it. The judge marked it as not grounded, because no rule says that.
+- **The gate caught a mistake in this project.** The first baseline came from a different download of the same models. When GitHub
+  ran Ollama's version, the pass rate fell by 11 points. The judge's download came with a setting that punishes repeated words,
+  which hurts a judge that has to copy rules: on its exam, "grounded" was down to 83%.
+  Now `scoring/ollama.py` spells out every setting, and it scores 90%.
 
 ## Choices worth knowing
 
@@ -108,6 +113,7 @@ Add `--repeats 1` for a quicker first look.
 
 ## Limits
 
+- The judge fails some good answers, mostly on "grounded", so the true pass rates are probably a little higher.
 - 24 questions can only catch large drops. Small ones will be reported as noise.
 - The questions and the judge exam were written for this project. Real use needs real questions, and people to mark real answers.
 - The judge exam was also written with short, clear faults. Long or subtle answers would be harder to judge.

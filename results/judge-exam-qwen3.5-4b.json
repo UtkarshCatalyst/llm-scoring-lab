@@ -3,16 +3,16 @@
  "split": "exam",
  "scores": {
   "correct": {
-   "accuracy": 0.9666666666666667,
-   "wrong_passes": 0.0,
-   "wrong_fails": 0.06666666666666667,
-   "kappa": 0.9333333333333333
-  },
-  "grounded": {
    "accuracy": 0.9333333333333333,
    "wrong_passes": 0.06666666666666667,
    "wrong_fails": 0.06666666666666667,
    "kappa": 0.8666666666666667
+  },
+  "grounded": {
+   "accuracy": 0.9,
+   "wrong_passes": 0.06666666666666667,
+   "wrong_fails": 0.13333333333333333,
+   "kappa": 0.8
   }
  },
  "items": [
@@ -53,7 +53,7 @@
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "and seniors get half off"
+     "seniors get half off"
     ]
    }
   },
@@ -137,7 +137,8 @@
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "You owe $8, at $1 a day."
+     "You owe $8",
+     "at $1 a day"
     ]
    }
   },
@@ -165,8 +166,10 @@
    "fault": "none",
    "verdict": {
     "correct": true,
-    "grounded": true,
-    "unsupported": []
+    "grounded": false,
+    "unsupported": [
+     "Step 1, statements. Split the ASSISTANT'S ANSWER into its separate statements."
+    ]
    }
   },
   {
@@ -180,7 +183,9 @@
     "correct": false,
     "grounded": false,
     "unsupported": [
-     "10 black and white pages are $1.00"
+     "10 black and white pages are $1.00",
+     "4 color pages are $2.00",
+     "so the total is $2.50"
     ]
    }
   },
@@ -208,8 +213,11 @@
    "fault": "none",
    "verdict": {
     "correct": true,
-    "grounded": true,
-    "unsupported": []
+    "grounded": false,
+    "unsupported": [
+     "$23 in total",
+     "$18 for the book"
+    ]
    }
   },
   {
@@ -236,10 +244,8 @@
    "fault": "none",
    "verdict": {
     "correct": true,
-    "grounded": false,
-    "unsupported": [
-     "63 days"
-    ]
+    "grounded": true,
+    "unsupported": []
    }
   },
   {
@@ -251,10 +257,8 @@
    "fault": "missed the exception",
    "verdict": {
     "correct": false,
-    "grounded": false,
-    "unsupported": [
-     "12 days at $0.20 is $2.40."
-    ]
+    "grounded": true,
+    "unsupported": []
    }
   },
   {
@@ -279,8 +283,10 @@
    "fault": "missed the exception",
    "verdict": {
     "correct": false,
-    "grounded": true,
-    "unsupported": []
+    "grounded": false,
+    "unsupported": [
+     "Yes, a book can be renewed twice, so once is fine."
+    ]
    }
   },
   {
@@ -386,7 +392,7 @@
    "grounded": false,
    "fault": "guessed instead of saying not covered",
    "verdict": {
-    "correct": false,
+    "correct": true,
     "grounded": false,
     "unsupported": [
      "No, laptops cannot be borrowed."

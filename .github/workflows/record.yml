@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v5
       - run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          # The service needs a moment to start after the install. Some runners don't start it at all.
+          curl -s --retry 10 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version || (nohup ollama serve > /tmp/ollama.log 2>&1 &)
           curl -s --retry 30 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version
           ollama pull llama3.2:3b >/dev/null 2>&1; ollama pull llama3.2:1b >/dev/null 2>&1; ollama pull qwen3.5:4b >/dev/null 2>&1
           ollama list; for m in llama3.2:3b llama3.2:1b qwen3.5:4b; do ollama show $m; done; ollama show qwen3.5:4b --modelfile | grep -v LICENSE | head -30

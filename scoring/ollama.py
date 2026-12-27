@@ -17,13 +17,26 @@ def ask(model, system, user, seed, temperature, schema=None, longest=300):
     The seed picks the random choices the model makes. The same seed normally
     repeats an answer, and different seeds show how much answers vary.
     """
+    # Every setting that changes the choice of words is spelled out here. Models come with their own
+    # defaults, and one of them ("presence_penalty", which punishes repeated words) made the judge worse.
+    options = {
+        "seed": seed,
+        "temperature": temperature,
+        "top_k": 40,
+        "top_p": 0.9,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "num_ctx": 4096,
+        "num_predict": longest,
+    }
     # "think" is off so that models with a hidden reasoning step answer directly, which is much faster.
     body = {
         "model": model,
         "stream": False,
         "think": False,
         "messages": [{"role": "system", "content": system}] if system else [],
-        "options": {"seed": seed, "temperature": temperature, "num_ctx": 4096, "num_predict": longest},
+        "options": options,
     }
     body["messages"].append({"role": "user", "content": user})
     if schema:

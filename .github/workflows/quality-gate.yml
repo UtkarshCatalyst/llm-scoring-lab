@@ -14,8 +14,8 @@ jobs:
   scoring-code:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - run: pip install pytest
@@ -35,18 +35,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.13"
       - name: Install Ollama and the models
         run: |
           curl -fsSL https://ollama.com/install.sh | sh
+          # The service needs a moment to start after the install.
+          curl -s --retry 30 --retry-delay 1 --retry-connrefused http://localhost:11434/api/version
           ollama pull llama3.2:3b
           ollama pull qwen3.5:4b
       - run: python -m scoring run --model llama3.2:3b --name candidate
       - run: python -m scoring compare results/llama3.2-3b_answer_v1.json results/candidate.json --floor 0.5
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: candidate
